@@ -517,9 +517,10 @@ function rpi_masto_tag_stream_import_posts()
 // Hook-Funktion zum Ausführen des Imports
 function rpi_masto_tag_stream_schedule_import()
 {
-    wp_schedule_event(time(), 'daily', 'rpi_masto_tag_stream_import_posts');
+    if (!wp_next_scheduled('rpi_masto_tag_stream_import_posts')) {
+        wp_schedule_event(time(), 'daily', 'rpi_masto_tag_stream_import_posts');
+    }
 }
-
 add_action('wp', 'rpi_masto_tag_stream_schedule_import');
 
 // Hook-Funktion zum Entfernen des Imports
